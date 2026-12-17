@@ -1,0 +1,965 @@
+/* =========================================================
+   CartoDrone — feuille de style (À ÉCRIRE)
+   Une seule feuille pour toutes les pages.
+
+   Règle du brief : aucun framework ni bibliothèque CSS
+   (pas de Bootstrap, Tailwind, Bulma…).
+
+   Conseils :
+   - partez de VOTRE maquette : couleurs, polices, espacements ;
+   - déclarez votre charte graphique en variables dans :root
+     (--couleur-principale, --police-titres…) et réutilisez-les ;
+   - écrivez d'abord pour le téléphone (mobile first), puis ajoutez
+     vos points de rupture dans la section RESPONSIVE
+     avec @media (min-width: …) ;
+   - respectez « réduire les animations » (prefers-reduced-motion) ;
+   - les classes ajoutées par le JavaScript (.ouvert, .actif…)
+     sont listées ici, en commentaire, pour s'y retrouver.
+   ========================================================= */
+
+/* Classes ajoutées par le JavaScript :
+   - .menu-ouvert (sur .en-tete) : menu latéral ouvert ;
+   - .en-glisse et .saut (sur .carte) : mouvements du carrousel. */
+
+/* Polices : Inter, Plus Jakarta Sans et Sora */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@800&family=Sora:wght@600;700&display=swap");
+
+/* ===== VARIABLES : charte graphique ===== */
+:root {
+  /* Couleurs */
+  --couleur-fond: #F7F2EA;
+  --couleur-surface: #FFFDF9;
+  --couleur-bordure: #E6D9C5;
+  --couleur-principale: #8C3B28;
+  --couleur-principale-survol: #6E2D1E;
+  --couleur-sable: #F1E6D6;
+  --couleur-vert: #1F3A2B;
+  --couleur-vert-clair: #B7D3BC;
+  --couleur-texte: #231A14;
+  --couleur-texte-secondaire: #5E5148;
+  --couleur-texte-clair: #D9CFC4;
+  --couleur-blanc: #FFFFFF;
+  --couleur-trait-pied: #453C36;
+  --couleur-encre: #050F29;
+  --couleur-fond-carrousel: #F4F1EA;
+
+  /* Polices */
+  --police-titres: "Sora", Arial, sans-serif;
+  --police-texte: "Inter", Arial, sans-serif;
+  --police-carrousel: "Plus Jakarta Sans", Inter, sans-serif;
+
+  /* Arrondis */
+  --rayon-carte: 20px;
+  --rayon-image: 14px;
+  --rayon-bouton: 999px;
+
+  /* Ombre des cartes */
+  --ombre-carte: 0 12px 32px rgba(60, 40, 20, 0.08);
+
+  /* Mise en page */
+  --largeur-contenu: 1280px;
+  --marge-page: 20px;
+  --espace-section: 56px;
+
+  /* Carrousel */
+  --carte-largeur: 300px;
+  --carte-ecart: calc(var(--carte-largeur) * 0.52);
+  --carte-angle: 16deg;
+  --carrousel-duree: 550ms;
+  --carrousel-ressort: linear(0, 0.0233, 0.0818, 0.1619, 0.253, 0.3476, 0.4406, 0.5283, 0.6087, 0.6804, 0.7433, 0.7972, 0.8428, 0.8807, 0.9117, 0.9367, 0.9565, 0.9718, 0.9835, 0.9921, 0.9984, 1.0027, 1.0055, 1.0072, 1.008, 1.0082, 1.008, 1.0075, 1.0069, 1.0061, 1.0053, 1.0046, 1.0038, 1.0032, 1.0026, 1.0021, 1.0016, 1.0013, 1.001, 1.0007, 1);
+}
+
+
+/* ===== BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--police-texte);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--couleur-texte);
+  background: var(--couleur-fond);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titres);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 30px;
+  letter-spacing: -0.01em;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Contour visible au clavier */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--couleur-principale);
+  outline-offset: 3px;
+}
+
+.conteneur {
+  max-width: var(--largeur-contenu);
+  margin: 0 auto;
+}
+
+.section {
+  padding: var(--espace-section) var(--marge-page);
+}
+
+/* --- Boutons --- */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: var(--rayon-bouton);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.bouton-principal {
+  background: var(--couleur-principale);
+  color: var(--couleur-blanc);
+}
+
+.bouton-principal:hover {
+  background: var(--couleur-principale-survol);
+}
+
+.bouton-blanc {
+  background: var(--couleur-blanc);
+  color: var(--couleur-principale);
+}
+
+.bouton-blanc:hover {
+  background: var(--couleur-fond);
+}
+
+.bouton-clair {
+  background: var(--couleur-fond);
+  color: var(--couleur-vert);
+}
+
+.bouton-clair:hover {
+  background: var(--couleur-blanc);
+}
+
+/* --- Surtitre (petit titre au-dessus des titres) --- */
+.surtitre {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--couleur-principale);
+}
+
+.surtitre::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: currentColor;
+}
+
+.surtitre-clair {
+  color: var(--couleur-vert-clair);
+}
+
+/* Variante avec une barre verticale */
+.surtitre-barre {
+  gap: 16px;
+  font-family: var(--police-titres);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.surtitre-barre::before {
+  width: 8px;
+  height: 44px;
+}
+
+.intro {
+  max-width: 600px;
+  margin-top: 20px;
+  font-size: 17px;
+  color: var(--couleur-texte-secondaire);
+}
+
+
+/* ===== EN-TÊTE ET MENU ===== */
+.en-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px var(--marge-page);
+  background: var(--couleur-fond);
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+/* Accueil : l'en-tête flotte sur la vidéo */
+.en-tete-hero {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 10;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  background: rgba(35, 26, 20, 0.25);
+}
+
+/* Logo sur une pastille crème, lisible sur fond foncé */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 12px;
+  border-radius: 14px;
+  background: rgba(247, 242, 234, 0.92);
+}
+
+.logo-image {
+  width: auto;
+  height: 48px;
+}
+
+/* Bouton du menu (téléphone et tablette) */
+.bouton-menu {
+  position: relative;
+  z-index: 30;          /* reste au-dessus du menu ouvert */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 12px;
+  background: var(--couleur-surface);
+  color: var(--couleur-texte);
+  cursor: pointer;
+}
+
+/* Icône ☰ quand le menu est fermé, ✕ quand il est ouvert */
+.icone-fermer {
+  display: none;
+}
+
+.en-tete.menu-ouvert .icone-ouvrir {
+  display: none;
+}
+
+.en-tete.menu-ouvert .icone-fermer {
+  display: block;
+}
+
+/* Menu latéral, caché à droite de l'écran */
+.menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 280px;
+  max-width: 85%;
+  height: 100%;
+  padding: 96px 28px 32px;
+  background: var(--couleur-surface);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0.3s;
+}
+
+/* Menu ouvert : il glisse dans l'écran */
+.en-tete.menu-ouvert .menu {
+  transform: translateX(0);
+  visibility: visible;
+  box-shadow: 0 0 0 100vmax rgba(35, 26, 20, 0.45); /* assombrit le reste de la page */
+}
+
+.menu-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.menu-liste a {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--couleur-texte);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+/* Lien survolé ou page en cours : un cadre fin */
+.menu-liste a:hover,
+.menu-liste a[aria-current="page"] {
+  border-color: currentColor;
+}
+
+.menu .bouton {
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 14px;
+}
+
+
+/* ===== CONTENU ===== */
+
+/* --- Hero : vidéo en fond, texte par-dessus --- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 120px var(--marge-page) 56px;
+  background: var(--couleur-vert);
+  color: var(--couleur-blanc);
+}
+
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Voile sombre pour lire le texte */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(50, 30, 22, 0.45) 0%, rgba(50, 30, 22, 0.65) 100%);
+}
+
+.hero-contenu {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--largeur-contenu);
+  margin: 0 auto;
+}
+
+.hero h1 {
+  max-width: 1100px;
+  font-size: 36px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.hero-texte {
+  max-width: 820px;
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-boutons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.hero-boutons .bouton {
+  width: 100%;
+  max-width: 320px;
+  min-height: 60px;
+  border-radius: 16px;
+  font-size: 17px;
+}
+
+/* --- Carrousel « Quatre étapes » --- */
+.carrousel {
+  overflow: hidden;
+  padding: 80px 20px 64px;
+  background: var(--couleur-fond-carrousel);
+  color: var(--couleur-encre);
+  font-family: var(--police-texte);
+  text-align: center;
+}
+
+.carrousel-titre {
+  margin: 0 0 8px;
+  font-family: var(--police-carrousel);
+  font-weight: 800;
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: -0.02em;
+}
+
+/* Zone qui contient les cartes, avec la profondeur 3D */
+.eventail {
+  position: relative;
+  height: 400px;
+  margin-top: 24px;
+  perspective: 1100px;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.eventail:focus-visible {
+  outline: 3px dashed var(--couleur-encre);
+  outline-offset: 6px;
+  border-radius: 24px;
+}
+
+/* Une carte. Le JavaScript lui donne son décalage --n
+   (0 = carte active, -1 à gauche, 1 à droite…). */
+.carte {
+  --a: max(var(--n), calc(var(--n) * -1));   /* distance à la carte active */
+  --on: clamp(0, calc(1 - var(--a)), 1);     /* 1 pour la carte active, 0 sinon */
+  --texte: color-mix(in srgb, var(--couleur-blanc) calc(var(--on) * 100%), var(--couleur-principale));
+
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  width: var(--carte-largeur);
+  margin-left: calc(var(--carte-largeur) / -2);
+  padding: 28px;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+
+  /* Couleurs : brique pour la carte active, blanc pour les autres */
+  border: 3px solid color-mix(in srgb, var(--couleur-fond-carrousel) calc(var(--on) * 100%), var(--couleur-encre));
+  border-radius: 20px;
+  background-color: color-mix(in srgb, var(--couleur-principale) calc(var(--on) * 100%), var(--couleur-blanc));
+  color: var(--texte);
+  box-shadow:
+    calc(5px + var(--on) * 3px) calc(5px + var(--on) * 3px) 0
+    color-mix(in srgb, var(--couleur-principale) calc(var(--on) * 100%), rgba(5, 15, 41, 0.3));
+
+  /* Place dans l'éventail : décalage, hauteur, profondeur, rotation, taille */
+  transform-style: preserve-3d;
+  transform:
+    translateX(calc(var(--n) * var(--carte-ecart) + var(--glisse, 0px)))
+    translateY(calc(var(--a) * 10px - var(--on) * 22px))
+    translateZ(calc(var(--a) * -140px))
+    rotateZ(calc(var(--n) * var(--carte-angle)))
+    rotateX(calc((1 - var(--on)) * 12deg))
+    scale(calc(0.94 + var(--on) * 0.09));
+  z-index: calc(100 - var(--a));
+  opacity: clamp(0, calc(4 - var(--a)), 1);
+
+  transition:
+    transform var(--carrousel-duree) var(--carrousel-ressort),
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    opacity 300ms ease;
+}
+
+/* Pendant le glisser, la carte suit le doigt sans délai */
+.carte.en-glisse {
+  transition: background-color 300ms, box-shadow 300ms;
+  cursor: grabbing;
+}
+
+/* Carte qui passe d'un bord à l'autre : elle saute sans traverser l'écran */
+.carte.saut {
+  transition: none;
+  opacity: 0;
+}
+
+.carte-haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.carte-num {
+  padding: 4px 12px;
+  border: 2px solid var(--texte);
+  border-radius: var(--rayon-bouton);
+  background: var(--couleur-blanc);
+  color: var(--couleur-principale);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.carte-icone {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--texte);
+  border-radius: 14px;
+  background: var(--couleur-blanc);
+  color: color-mix(in srgb, var(--couleur-encre) calc(var(--on) * 100%), var(--couleur-principale));
+}
+
+.carte-titre {
+  margin: 0 0 12px;
+  font-family: var(--police-carrousel);
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.carte-texte {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* Pastilles sous le carrousel */
+.points {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.points button {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 2px solid var(--couleur-principale);
+  border-radius: var(--rayon-bouton);
+  background: transparent;
+  cursor: pointer;
+  transition: width 300ms ease, background-color 300ms ease;
+}
+
+/* Zone de clic plus grande que la pastille */
+.points button::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+}
+
+.points button[aria-current="true"] {
+  width: 36px;
+  background: var(--couleur-principale);
+}
+
+/* --- Le projet --- */
+.section-projet {
+  background: var(--couleur-fond);
+}
+
+.projet-grille {
+  display: grid;
+  gap: 40px;
+}
+
+.publics {
+  display: grid;
+  gap: 32px;
+}
+
+/* Une ligne : photo ronde et texte */
+.public {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Zigzag : photo à droite */
+.public-inverse {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+
+.public-contenu {
+  max-width: 340px;
+}
+
+.public-image {
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  border: 1px solid var(--couleur-principale);
+  border-radius: 50%;
+  background: var(--couleur-sable);
+  object-fit: cover;
+  box-shadow: 3px 6px 8px rgba(140, 59, 40, 0.35);
+}
+
+.public-titre {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.public-texte {
+  margin-top: 6px;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* --- La démarche --- */
+.section-demarche {
+  background: var(--couleur-surface);
+}
+
+.demarche-entete {
+  display: grid;
+  margin-bottom: 40px;
+}
+
+.etapes {
+  display: grid;
+  gap: 24px;
+}
+
+.carte-etape {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-carte);
+  background: var(--couleur-surface);
+  box-shadow: var(--ombre-carte);
+}
+
+.carte-etape-image {
+  width: 100%;
+  height: 220px;
+  border-radius: var(--rayon-image);
+  object-fit: cover;
+}
+
+.carte-etape-contenu {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 22px 14px 14px;
+}
+
+.carte-etape-titre {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.carte-etape-texte {
+  margin-top: 12px;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Lien « Découvrir l'étape → », en bas de la carte */
+.lien-fleche {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 24px;
+  font-weight: 600;
+  color: var(--couleur-principale);
+  text-decoration: none;
+}
+
+.lien-fleche:hover {
+  text-decoration: underline;
+}
+
+/* --- L'outil --- */
+.section-outil {
+  background: var(--couleur-vert);
+  color: var(--couleur-fond);
+}
+
+.section-outil .intro {
+  color: var(--couleur-texte-clair);
+}
+
+.outil-texte .bouton {
+  margin-top: 32px;
+}
+
+
+/* ===== FORMULAIRES ===== */
+
+
+/* ===== PIED DE PAGE ===== */
+.pied-de-page {
+  padding: 56px var(--marge-page) 32px;
+  background: var(--couleur-texte);
+  color: var(--couleur-texte-clair);
+}
+
+.pied-grille {
+  display: grid;
+  gap: 40px;
+  max-width: var(--largeur-contenu);
+  margin: 0 auto;
+}
+
+.pied-texte {
+  max-width: 380px;
+  margin-top: 20px;
+}
+
+.pied-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.pied-titre {
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pied-liste {
+  display: grid;
+  gap: 12px;
+}
+
+.pied-liste a {
+  color: var(--couleur-fond);
+  text-decoration: none;
+}
+
+.pied-liste a:hover {
+  text-decoration: underline;
+}
+
+.pied-credit {
+  max-width: var(--largeur-contenu);
+  margin: 48px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--couleur-trait-pied);
+  font-size: 13px;
+}
+
+
+/* ===== RESPONSIVE ===== */
+
+/* À partir de 501px : cartes du carrousel plus larges */
+@media (min-width: 501px) {
+  :root {
+    --carte-largeur: 430px;
+  }
+}
+
+/* Tablette : à partir de 768px */
+@media (min-width: 768px) {
+  :root {
+    --marge-page: 40px;
+  }
+
+  h2 {
+    font-size: 36px;
+  }
+
+  .hero h1 {
+    font-size: 52px;
+  }
+
+  .etapes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Ordinateur : à partir de 1024px */
+@media (min-width: 1024px) {
+  :root {
+    --marge-page: 80px;
+    --espace-section: 96px;
+  }
+
+  h2 {
+    font-size: 40px;
+    line-height: 1.2;
+  }
+
+  .hero {
+    padding-top: 160px;
+    padding-bottom: 96px;
+  }
+
+  .hero h1 {
+    font-size: 64px;
+    line-height: 72px;
+  }
+
+  .hero-texte {
+    font-size: 19px;
+  }
+
+  /* Le projet : deux colonnes */
+  .projet-grille {
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+
+  .publics {
+    gap: 40px;
+  }
+
+  .public {
+    gap: 36px;
+  }
+
+  .public-image {
+    width: 140px;
+    height: 140px;
+  }
+
+  .public-titre {
+    font-size: 20px;
+  }
+
+  /* La démarche : titre à gauche, introduction à droite */
+  .demarche-entete {
+    grid-template-columns: 1fr 440px;
+    align-items: end;
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+
+  .demarche-entete .intro {
+    margin-top: 0;
+  }
+
+  .etapes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .carte-etape-image {
+    height: 240px;
+  }
+
+  .carte-etape-titre {
+    font-size: 24px;
+  }
+
+  /* Pied de page : deux colonnes */
+  .pied-grille {
+    grid-template-columns: 1fr auto;
+  }
+
+  .pied-colonnes {
+    grid-template-columns: auto auto;
+    gap: 64px;
+  }
+}
+
+/* Grand écran : à partir de 1200px, menu sur une ligne */
+@media (min-width: 1200px) {
+  .en-tete {
+    height: 80px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .en-tete-hero {
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    height: 88px;
+    padding: 0 28px;
+    border-radius: 28px;
+  }
+
+  .bouton-menu {
+    display: none;
+  }
+
+  .logo-image {
+    height: 64px;
+  }
+
+  /* Le menu latéral redevient une ligne dans l'en-tête */
+  .menu,
+  .en-tete.menu-ouvert .menu {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    width: auto;
+    max-width: none;
+    height: auto;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+
+  .menu-liste {
+    flex-direction: row;
+    gap: 8px;
+    margin: 0 auto;
+  }
+
+  /* Accueil : liens blancs sur la vidéo */
+  .en-tete-hero .menu-liste a {
+    color: var(--couleur-blanc);
+  }
+
+  .en-tete-hero .menu .bouton {
+    border-color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+/* « Réduire les animations » activé */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bouton,
+  .menu,
+  .menu-liste a {
+    transition: none;
+  }
+
+  .carte {
+    transition: background-color 200ms, box-shadow 200ms, opacity 200ms;
+  }
+}

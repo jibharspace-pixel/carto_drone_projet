@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
+  <meta name="description" content="CartoDrone : cartographie par drone d'une parcelle, fosse pédologique, analyses du sol et outil de recommandation de cultures.">
+  <title>Accueil — CartoDrone</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- en-tete-hero -->
+  <header class="en-tete en-tete-hero">
+    <a class="logo" href="index.html">
+      <img class="logo-image" src="images/logo-cartodrone.png" alt="CartoDrone, retour à l'accueil" width="280" height="122">
+    </a>
+
+    <!-- Bouton du menu : visible sur téléphone et tablette -->
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+      <svg class="icone-ouvrir" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>
+      <svg class="icone-fermer" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg>
+    </button>
+
+    <nav class="menu" id="menu-principal" aria-label="Menu principal">
+      <ul class="menu-liste">
+        <li><a href="index.html" aria-current="page">Accueil</a></li>
+        <li><a href="pages/cartographie.html">Cartographie</a></li>
+        <li><a href="pages/fosse.html">Fosse pédologique</a></li>
+        <li><a href="pages/analyses.html">Analyses du sol</a></li>
+        <li><a href="pages/recommandation.html">Recommandation</a></li>
+        <li><a href="pages/a-propos.html">À propos</a></li>
+      </ul>
+      <a class="bouton bouton-principal" href="pages/contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TODO :
+      Présentez le projet et son intérêt : à quoi sert ce site, pour qui
+      (futurs élèves du cours de pédologie, agriculteurs), ce qu'on y apprend.
+      Donnez un accès direct aux trois catégories (cartographie, fosse,
+      analyses du sol) et à l'outil de recommandation.
+    -->
+
+    <!-- Section : Hero -->
+    <section class="hero" aria-labelledby="hero-titre">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="images/cartodrone.png" aria-hidden="true">
+        <source src="videos/hero-cartodrone.mp4" type="video/mp4">
+      </video>
+
+      <div class="hero-contenu">
+        <h1 id="hero-titre">Cartographier le sol, comprendre la terre, mieux cultiver</h1>
+        <p class="hero-texte">CartoDrone est un projet pédagogique qui associe la cartographie par drone, l'étude pédologique et l'analyse physico-chimique des sols afin de mieux comprendre les caractéristiques d'une parcelle agricole et d'orienter les choix de cultures.</p>
+
+        <div class="hero-boutons">
+          <a class="bouton bouton-principal" href="#projet">Découvrir le projet</a>
+          <a class="bouton bouton-blanc" href="pages/cartographie.html">Explorer la cartographie</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section : carrousel de cartes en éventail>
+         -->
+    <section class="carrousel" aria-labelledby="carrousel-titre">
+      <h2 class="carrousel-titre" id="carrousel-titre">Quatre étapes, du plan de vol à la carte</h2>
+
+      <div class="eventail" tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Les quatre étapes : faites défiler avec les flèches">
+
+        <article class="carte" aria-roledescription="carte">
+          <div class="carte-haut">
+            <span class="carte-num">01</span>
+            <span class="carte-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+          </div>
+          <h3 class="carte-titre">Planifier le vol</h3>
+          <p class="carte-texte">Zone à couvrir, hauteur de vol, recouvrement des photos, météo, règles et sécurité.</p>
+        </article>
+
+        <article class="carte" aria-roledescription="carte">
+          <div class="carte-haut">
+            <span class="carte-num">02</span>
+            <span class="carte-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg></span>
+          </div>
+          <h3 class="carte-titre">Voler et collecter</h3>
+          <p class="carte-texte">Le drone suit le plan de vol et photographie la parcelle ; les points de contrôle sont relevés au GPS.</p>
+        </article>
+
+        <article class="carte" aria-roledescription="carte">
+          <div class="carte-haut">
+            <span class="carte-num">03</span>
+            <span class="carte-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14l-2 16H7z"></path><path d="M9 9h6"></path><path d="M9 13h6"></path></svg></span>
+          </div>
+          <h3 class="carte-titre">Traiter les images</h3>
+          <p class="carte-texte">Les photos sont assemblées en une orthomosaïque, une image unique et géoréférencée.</p>
+        </article>
+
+        <article class="carte" aria-roledescription="carte">
+          <div class="carte-haut">
+            <span class="carte-num">04</span>
+            <span class="carte-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg></span>
+          </div>
+          <h3 class="carte-titre">Mesurer et lire la carte</h3>
+          <p class="carte-texte">On calcule la surface et on repère les zones de la parcelle qui se ressemblent.</p>
+        </article>
+
+      </div>
+
+      <div class="points" role="group" aria-label="Choisir une carte"></div>
+    </section>
+
+    <!-- Section : Le projet -->
+    <section class="section section-projet" id="projet" aria-labelledby="projet-titre">
+      <div class="conteneur projet-grille">
+        <div class="projet-texte">
+          <p class="surtitre surtitre-barre">Le projet</p>
+          <h2 id="projet-titre">Un site pour apprendre la pédologie à partir d'une vraie parcelle</h2>
+          <p class="intro">Une parcelle a été survolée par drone, ouverte par une fosse et analysée au laboratoire. Ce site rassemble tout ce travail pour que d'autres puissent le comprendre et le refaire.</p>
+        </div>
+
+       
+
+
+        <ul class="publics">
+          <li class="public">
+            <img class="public-image" src="images/projet-eleves.jpg" alt="Élève qui tient un jeune plant dans ses mains" width="140" height="140" loading="lazy">
+            <div class="public-contenu">
+              <h3 class="public-titre">Pour les futurs élèves</h3>
+              <p class="public-texte">Revoir chaque étape du cours de pédologie avec des photos, des vidéos et des données de terrain.</p>
+            </div>
+          </li>
+          
+
+          <li class="public public-inverse">
+            <img class="public-image" src="images/projet-agriculteurs.jpg" alt="Agriculteur qui consulte une tablette dans son champ" width="140" height="140" loading="lazy">
+            <div class="public-contenu">
+              <h3 class="public-titre">Pour les agriculteurs</h3>
+              <p class="public-texte">Savoir si une culture peut réussir et quels apports prévoir, par hectare et pour toute la parcelle.</p>
+            </div>
+          </li>
+
+          
+          <li class="public">
+            <img class="public-image" src="images/projet-terrain.jpg" alt="Pilote de drone, prélèvement de sol et analyse au laboratoire" width="140" height="140" loading="lazy">
+            <div class="public-contenu">
+              <h3 class="public-titre">Fait sur le terrain</h3>
+              <p class="public-texte">Un vol de drone, une fosse creusée à la main et des échantillons analysés au laboratoire.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section : La démarche -->
+    <section class="section section-demarche" id="demarche" aria-labelledby="demarche-titre">
+      <div class="conteneur">
+        <div class="demarche-entete">
+          <div>
+            <p class="surtitre">La démarche</p>
+            <h2 id="demarche-titre">Trois étapes, une même parcelle</h2>
+          </div>
+          <p class="intro">Chaque étape a sa page : une explication courte, une capsule vidéo tournée sur place et une ressource pour aller plus loin.</p>
+        </div>
+
+        <div class="etapes">
+          <article class="carte-etape">
+            <img class="carte-etape-image" src="images/cartodrone.png" alt="Drone qui cartographie une parcelle agricole" width="1672" height="941" loading="lazy">
+            <div class="carte-etape-contenu">
+              <h3 class="carte-etape-titre">Cartographier par drone</h3>
+              <p class="carte-etape-texte">Plan de vol, photos aériennes et relevés GPS pour obtenir la carte et la surface de la parcelle.</p>
+              <a class="lien-fleche" href="pages/cartographie.html">Découvrir l'étape <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="carte-etape">
+            <img class="carte-etape-image" src="images/pedologie.png" alt="Technicien qui prélève la terre d'une fosse pédologique" width="1672" height="941" loading="lazy">
+            <div class="carte-etape-contenu">
+              <h3 class="carte-etape-titre">Ouvrir la fosse</h3>
+              <p class="carte-etape-texte">Creuser, observer les horizons du sol et prélever des échantillons à chaque profondeur.</p>
+              <a class="lien-fleche" href="pages/fosse.html">Découvrir l'étape <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="carte-etape">
+            <img class="carte-etape-image" src="images/analysesol.png" alt="Technicien qui analyse un échantillon de sol sur le terrain" width="1672" height="941" loading="lazy">
+            <div class="carte-etape-contenu">
+              <h3 class="carte-etape-titre">Analyser au laboratoire</h3>
+              <p class="carte-etape-texte">pH, azote, phosphore, potassium, matière organique et texture : ce que contient vraiment le sol.</p>
+              <a class="lien-fleche" href="pages/analyses.html">Découvrir l'étape <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section : Outil de recommandation -->
+    <section class="section section-outil" id="outil" aria-labelledby="outil-titre">
+      <div class="conteneur">
+        <div class="outil-texte">
+          <p class="surtitre surtitre-clair">L'outil</p>
+          <h2 id="outil-titre">Quelle culture pour cette parcelle ?</h2>
+          <p class="intro">Choisissez une culture : l'outil compare ses besoins aux analyses du sol, dit si elle peut réussir et calcule les apports en azote, phosphore, potassium et matière organique.</p>
+          <a class="bouton bouton-clair" href="pages/recommandation.html">Lancer l'outil <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied-de-page">
+    <div class="pied-grille">
+      <div class="pied-marque">
+        <a class="logo" href="index.html">
+          <img class="logo-image" src="images/logo-cartodrone.png" alt="CartoDrone, retour à l'accueil" width="512" height="192">
+        </a>
+        <p class="pied-texte">Site pédagogique du cours de pédologie : cartographie par drone, fosse pédologique, analyses du sol et outil de recommandation de cultures.</p>
+      </div>
+
+      <div class="pied-colonnes">
+        <nav aria-label="Explorer">
+          <p class="pied-titre">Explorer</p>
+          <ul class="pied-liste">
+            <li><a href="pages/cartographie.html">Cartographie</a></li>
+            <li><a href="pages/fosse.html">Fosse pédologique</a></li>
+            <li><a href="pages/analyses.html">Analyses du sol</a></li>
+            <li><a href="pages/recommandation.html">Outil de recommandation</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Le projet">
+          <p class="pied-titre">Le projet</p>
+          <ul class="pied-liste">
+            <li><a href="pages/a-propos.html">À propos</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+            <!-- Lien à changer quand les rapports techniques seront en ligne -->
+            <li><a href="pages/a-propos.html">Rapports techniques</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <p class="pied-credit">CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  </footer>
+</body>
+</html>
