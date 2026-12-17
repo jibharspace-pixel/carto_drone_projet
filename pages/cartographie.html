@@ -8,36 +8,385 @@
   <title>Cartographie — CartoDrone</title>
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
+  <style>
+    /* Styles de la page Cartographie */
+
+    /* En-tête plus clair, avec une bordure foncée */
+    .en-tete-clair {
+      border-color: rgba(35, 26, 20, 0.4);
+      background: rgba(35, 26, 20, 0.15);
+    }
+
+    .en-tete-clair .logo {
+      background: none;
+    }
+
+    /* Haut de page : grande photo, titre et texte par-dessus */
+    .page-hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+      padding: 160px var(--marge-page) 64px;
+      background: var(--couleur-fond);
+    }
+
+    .page-hero-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Voile clair sur la photo */
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      background: rgba(247, 242, 234, 0.55);
+    }
+
+    .page-hero-contenu {
+      position: relative;
+      z-index: 2;
+      max-width: var(--largeur-contenu);
+      margin: 0 auto;
+    }
+
+    .page-hero h1 {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .page-hero-texte {
+      max-width: 660px;
+      margin-top: 32px;
+      font-size: 20px;
+      line-height: 1.4;
+    }
+
+    /* Titre du carrousel en brique */
+    .carrousel-brique .carrousel-titre {
+      color: var(--couleur-principale);
+    }
+
+    /* Résultats : l'image, la capsule et la ressource */
+    .section-resultats {
+      background: var(--couleur-fond);
+    }
+
+    .resultats-grille {
+      display: grid;
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .resultats-cote {
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .resultats-image {
+      width: 100%;
+      height: 280px;
+      border-radius: var(--rayon-carte);
+      background: #DCE4CF;
+      object-fit: cover;
+    }
+
+    .capsule {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--rayon-carte);
+      background: #3C2E25;
+      object-fit: cover;
+    }
+
+    .ressource {
+      padding: 28px;
+      border: 1px solid var(--couleur-bordure);
+      border-radius: var(--rayon-carte);
+      background: var(--couleur-surface);
+    }
+
+    .ressource-titre {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .ressource-texte {
+      margin-top: 12px;
+      color: var(--couleur-texte-secondaire);
+    }
+
+    .lien-externe {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      font-weight: 600;
+      color: var(--couleur-principale);
+      text-decoration: none;
+    }
+
+    .lien-externe:hover {
+      text-decoration: underline;
+    }
+
+    /* Liens vers la page précédente et la page suivante */
+    .pages-voisines {
+      display: grid;
+      gap: 16px;
+      margin-top: 64px;
+    }
+
+    .page-voisine {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 24px 28px;
+      border: 1px solid var(--couleur-bordure);
+      border-radius: var(--rayon-carte);
+      background: var(--couleur-surface);
+      color: var(--couleur-texte);
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+
+    .page-voisine:hover {
+      border-color: var(--couleur-principale);
+    }
+
+    .page-voisine-suivante {
+      align-items: flex-end;
+    }
+
+    .page-voisine-sens {
+      font-size: 14px;
+      color: var(--couleur-texte-secondaire);
+    }
+
+    .page-voisine-titre {
+      font-family: var(--police-titres);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    /* Tablette */
+    @media (min-width: 768px) {
+      .page-hero h1 {
+        font-size: 34px;
+      }
+
+      .page-hero-texte {
+        font-size: 24px;
+      }
+
+      .pages-voisines {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Ordinateur */
+    @media (min-width: 1024px) {
+      .page-hero {
+        padding-top: 30vh;
+      }
+
+      .page-hero h1 {
+        font-size: 40px;
+      }
+
+      .page-hero-texte {
+        margin-top: 40px;
+        font-size: 28px;
+        line-height: 1.35;
+      }
+
+      .resultats-grille {
+        grid-template-columns: 1.45fr 1fr;
+      }
+
+      .resultats-image {
+        height: 460px;
+      }
+    }
+
+    /* Grand écran : ombre légère pour lire les liens sur la photo */
+    @media (min-width: 1200px) {
+      .en-tete-clair .menu-liste a {
+        text-shadow: 0 1px 4px rgba(35, 26, 20, 0.6);
+      }
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
-      <ul>
+  <!-- En-tête -->
+  <header class="en-tete en-tete-hero en-tete-clair">
+    <a class="logo" href="../index.html">
+      <img class="logo-image" src="../images/logo-cartodrone.png" alt="CartoDrone, retour à l'accueil" width="512" height="192">
+    </a>
+
+    <!-- Bouton du menu (téléphone et tablette) -->
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+      <svg class="icone-ouvrir" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>
+      <svg class="icone-fermer" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg>
+    </button>
+
+    <nav class="menu" id="menu-principal" aria-label="Menu principal">
+      <ul class="menu-liste">
         <li><a href="../index.html">Accueil</a></li>
         <li><a href="cartographie.html" aria-current="page">Cartographie</a></li>
         <li><a href="fosse.html">Fosse pédologique</a></li>
         <li><a href="analyses.html">Analyses du sol</a></li>
         <li><a href="recommandation.html">Recommandation</a></li>
         <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="contact.html">Contact</a></li>
       </ul>
+      <a class="bouton bouton-principal" href="contact.html">Contact</a>
     </nav>
   </header>
 
   <main>
-    <h1>Cartographie de la parcelle par drone</h1>
-
     <!-- TODO :
       Expliquez comment la parcelle a été cartographiée avec un drone et un GPS :
       planification de la mission, collecte, traitement, carte obtenue et surface.
       Ajoutez votre capsule vidéo et au moins un lien vers une ressource web fiable.
       Le détail complet va dans docs/rapport-cartographie.md.
     -->
+
+    <!-- Section : Haut de page -->
+    <section class="page-hero" aria-labelledby="page-titre">
+      <img class="page-hero-image" src="../images/cartodrone.png" alt="" width="1672" height="941">
+
+      <div class="page-hero-contenu">
+        <h1 id="page-titre">Cartographie par drone</h1>
+        <p class="page-hero-texte">Comment la parcelle a été survolée, photographiée et mesurée avec un drone et un GPS, jusqu'à la carte finale et sa surface.</p>
+      </div>
+    </section>
+
+    <!-- Section : La mission, carrousel de cartes en éventail -->
+    <section class="carrousel carrousel-brique" aria-labelledby="mission-titre">
+      <h2 class="carrousel-titre" id="mission-titre">Quatre étapes, du plan de vol à la carte</h2>
+
+      <div class="eventail" tabindex="0" role="region" aria-roledescription="carrousel" aria-label="Les quatre étapes : faites défiler avec les flèches">
+
+        <article class="carte" aria-roledescription="carte">
+          <div class="carte-haut">
+            <span class="carte-num">01</span>
+            <span class="carte-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+          </div>
+          <h3 class="carte-titre">Planifier le vol</h3>
+          <p class="carte-texte">Zone à couvrir, hauteur de vol, recouvrement des photos, météo, règles et sécurité.</p>
+        </article>
+
+        <article class="carte" aria-roledescription="carte">
+          <div class="carte-haut">
+            <span class="carte-num">02</span>
+            <span class="carte-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg></span>
+          </div>
+          <h3 class="carte-titre">Voler et collecter</h3>
+          <p class="carte-texte">Le drone suit le plan de vol et photographie la parcelle ; les points de contrôle sont relevés au GPS.</p>
+        </article>
+
+        <article class="carte" aria-roledescription="carte">
+          <div class="carte-haut">
+            <span class="carte-num">03</span>
+            <span class="carte-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14l-2 16H7z"></path><path d="M9 9h6"></path><path d="M9 13h6"></path></svg></span>
+          </div>
+          <h3 class="carte-titre">Traiter les images</h3>
+          <p class="carte-texte">Les photos sont assemblées en une orthomosaïque, une image unique et géoréférencée.</p>
+        </article>
+
+        <article class="carte" aria-roledescription="carte">
+          <div class="carte-haut">
+            <span class="carte-num">04</span>
+            <span class="carte-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg></span>
+          </div>
+          <h3 class="carte-titre">Mesurer et lire la carte</h3>
+          <p class="carte-texte">On calcule la surface et on repère les zones de la parcelle qui se ressemblent.</p>
+        </article>
+
+      </div>
+
+      <div class="points" role="group" aria-label="Choisir une carte"></div>
+    </section>
+
+    <!-- Section : Résultats -->
+    <section class="section section-resultats" aria-labelledby="resultats-titre">
+      <div class="conteneur">
+        <h2 id="resultats-titre">La carte obtenue et la capsule vidéo</h2>
+
+        <div class="resultats-grille">
+          <!-- TODO : remplacez ce cadre par l'image de votre orthomosaïque -->
+          <img class="resultats-image" src="../images/cartodrone.png" alt="Orthomosaïque de la parcelle" width="1672" height="941">
+
+          <div class="resultats-cote">
+            <!-- TODO : votre capsule vidéo -->
+            <video class="capsule" controls preload="none" aria-label="Capsule vidéo : le vol du drone">
+              <source src="../videos/hero-cartodrone.mp4" type="video/mp4">
+            </video>
+
+         
+           
+          </div>
+        </div>
+
+        <!-- Pages précédente et suivante -->
+        <nav class="pages-voisines" aria-label="Pages précédente et suivante">
+          <a class="page-voisine" href="../index.html">
+            <span class="page-voisine-sens"><span aria-hidden="true">←</span> Précédent</span>
+            <span class="page-voisine-titre">Accueil</span>
+          </a>
+          <a class="page-voisine page-voisine-suivante" href="fosse.html">
+            <span class="page-voisine-sens">Suivant <span aria-hidden="true">→</span></span>
+            <span class="page-voisine-titre">La fosse pédologique</span>
+          </a>
+        </nav>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <!-- Pied de page -->
+  <footer class="pied-de-page">
+    <div class="pied-grille">
+      <div class="pied-marque">
+        <a class="logo" href="../index.html">
+          <img class="logo-image" src="../images/logo-cartodrone.png" alt="CartoDrone, retour à l'accueil" width="512" height="192">
+        </a>
+        <p class="pied-texte">Site pédagogique du cours de pédologie : cartographie par drone, fosse pédologique, analyses du sol et outil de recommandation de cultures.</p>
+      </div>
+
+      <div class="pied-colonnes">
+        <nav aria-label="Explorer">
+          <p class="pied-titre">Explorer</p>
+          <ul class="pied-liste">
+            <li><a href="cartographie.html">Cartographie</a></li>
+            <li><a href="fosse.html">Fosse pédologique</a></li>
+            <li><a href="analyses.html">Analyses du sol</a></li>
+            <li><a href="recommandation.html">Outil de recommandation</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Le projet">
+          <p class="pied-titre">Le projet</p>
+          <ul class="pied-liste">
+            <li><a href="a-propos.html">À propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="a-propos.html">Rapports techniques</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <p class="pied-credit">CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
   </footer>
 </body>
 </html>
