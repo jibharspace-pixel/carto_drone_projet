@@ -42,6 +42,12 @@
   --couleur-trait-pied: #453C36;
   --couleur-encre: #050F29;
   --couleur-fond-carrousel: #F4F1EA;
+  --couleur-badge-fond: #FBEFD9;        /* badge « Données d'exemple » */
+  --couleur-badge-texte: #6F470A;
+  --couleur-badge-point: #C9861A;
+  --couleur-placeholder-carte: #DCE5D0; /* en attendant l'orthomosaïque */
+  --couleur-video: #3B2E25;             /* fond du lecteur vidéo */
+  --couleur-erreur: #B3261E;
 
   /* Polices */
   --police-titres: "Sora", Arial, sans-serif;
@@ -52,6 +58,8 @@
   --rayon-carte: 20px;
   --rayon-image: 14px;
   --rayon-bouton: 999px;
+  --rayon-bloc: 24px;      /* grands blocs : carte, vidéo */
+  --rayon-champ: 12px;     /* champs de formulaire */
 
   /* Ombre des cartes */
   --ombre-carte: 0 12px 32px rgba(60, 40, 20, 0.08);
@@ -126,6 +134,16 @@ button:focus-visible {
 
 .section {
   padding: var(--espace-section) var(--marge-page);
+}
+
+/* Texte lu par les lecteurs d'écran, invisible à l'écran */
+.texte-masque {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* --- Boutons --- */
@@ -216,6 +234,28 @@ button:focus-visible {
   color: var(--couleur-texte-secondaire);
 }
 
+/* --- Badge « Données d'exemple » (à côté de chaque valeur du sol) --- */
+.badge-exemple {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--rayon-bouton);
+  background: var(--couleur-badge-fond);
+  color: var(--couleur-badge-texte);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Le point devant le texte du badge */
+.badge-exemple::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--couleur-badge-point);
+}
+
 
 /* ===== EN-TÊTE ET MENU ===== */
 .en-tete {
@@ -228,7 +268,7 @@ button:focus-visible {
   border-bottom: 1px solid var(--couleur-bordure);
 }
 
-/* Accueil : l'en-tête flotte sur la vidéo */
+/* Pages avec un hero : l'en-tête flotte sur l'image ou la vidéo */
 .en-tete-hero {
   position: absolute;
   top: 12px;
@@ -344,7 +384,7 @@ button:focus-visible {
 
 /* ===== CONTENU ===== */
 
-/* --- Hero : vidéo en fond, texte par-dessus --- */
+/* --- Hero : vidéo (accueil) ou image (autres pages) en fond, texte par-dessus --- */
 .hero {
   position: relative;
   overflow: hidden;
@@ -352,15 +392,17 @@ button:focus-visible {
   flex-direction: column;
   justify-content: center;
   min-height: 100vh;
+  min-height: 100svh;   /* hauteur exacte sur mobile ; ignorée par les anciens navigateurs */
   padding: 120px var(--marge-page) 56px;
   background: var(--couleur-vert);
   color: var(--couleur-blanc);
 }
 
-.hero-video {
+/* La vidéo ou l'image remplit tout le hero */
+.hero-video,
+.hero-image {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;             /* = top, right, bottom, left à 0 */
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -370,10 +412,7 @@ button:focus-visible {
 .hero::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   z-index: 1;
   background: linear-gradient(180deg, rgba(50, 30, 22, 0.45) 0%, rgba(50, 30, 22, 0.65) 100%);
 }
@@ -417,18 +456,28 @@ button:focus-visible {
   font-size: 17px;
 }
 
+/* Hero des pages intérieures (Cartographie, Fosse, Analyses…) :
+   titre en majuscules, texte plus court */
+.hero-page h1 {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.hero-page .hero-texte {
+  max-width: 600px;
+}
+
 /* --- Carrousel « Quatre étapes » --- */
 .carrousel {
   overflow: hidden;
   padding: 80px 20px 64px;
   background: var(--couleur-fond-carrousel);
   color: var(--couleur-encre);
-  font-family: var(--police-texte);
   text-align: center;
 }
 
 .carrousel-titre {
-  margin: 0 0 8px;
+  margin-bottom: 8px;
   font-family: var(--police-carrousel);
   font-weight: 800;
   font-size: clamp(32px, 5vw, 48px);
@@ -539,7 +588,7 @@ button:focus-visible {
 }
 
 .carte-titre {
-  margin: 0 0 12px;
+  margin-bottom: 12px;
   font-family: var(--police-carrousel);
   font-weight: 800;
   font-size: 26px;
@@ -548,7 +597,6 @@ button:focus-visible {
 }
 
 .carte-texte {
-  margin: 0;
   font-size: 16px;
   line-height: 1.55;
 }
@@ -640,7 +688,12 @@ button:focus-visible {
 
 /* --- La démarche --- */
 .section-demarche {
-  background: var(--couleur-surface);
+  background: var(--couleur-sable);
+}
+
+.section-demarche h2,
+.section-demarche .intro {
+  color: var(--couleur-principale);
 }
 
 .demarche-entete {
@@ -653,28 +706,38 @@ button:focus-visible {
   gap: 24px;
 }
 
+/* La photo remplit toute la carte, le texte est posé dessus en bas */
 .carte-etape {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  padding: 12px;
-  border: 1px solid var(--couleur-bordure);
-  border-radius: var(--rayon-carte);
-  background: var(--couleur-surface);
+  justify-content: flex-end;
+  min-height: 420px;
+  padding: 16px;
+  border-radius: var(--rayon-bloc);
   box-shadow: var(--ombre-carte);
 }
 
 .carte-etape-image {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 220px;
-  border-radius: var(--rayon-image);
+  height: 100%;
   object-fit: cover;
 }
 
+/* Panneau sombre et flou, pour lire le texte sur la photo */
 .carte-etape-contenu {
+  position: relative;
   display: flex;
   flex-direction: column;
-  flex-grow: 1;
-  padding: 22px 14px 14px;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--rayon-carte);
+  background: rgba(40, 30, 22, 0.55);
+  backdrop-filter: blur(12px);
+  color: var(--couleur-blanc);
 }
 
 .carte-etape-titre {
@@ -683,8 +746,13 @@ button:focus-visible {
 }
 
 .carte-etape-texte {
-  margin-top: 12px;
-  color: var(--couleur-texte-secondaire);
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.carte-etape .lien-fleche {
+  padding-top: 16px;
+  color: var(--couleur-vert-clair);
 }
 
 /* Lien « Découvrir l'étape → », en bas de la carte */
@@ -716,8 +784,174 @@ button:focus-visible {
   margin-top: 32px;
 }
 
+/* Petit titre souligné, avec le carré brique à gauche */
+.outil-entete {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.outil-carre {
+  flex-shrink: 0;
+  width: 48px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--couleur-principale);
+}
+
+.outil-surtitre {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--couleur-blanc);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.section-outil h2 {
+  max-width: 640px;
+  font-family: var(--police-texte);
+  font-weight: 700;
+  color: var(--couleur-blanc);
+}
+
+.outil-bouton {
+  min-height: 60px;
+  padding: 0 40px;
+  border-radius: 16px;
+  font-size: 17px;
+}
+
+/* --- Cartographie : la carte obtenue et la capsule vidéo --- */
+.section-resultats {
+  background: var(--couleur-fond);
+}
+
+.resultats-grille {
+  display: grid;
+  gap: 24px;            /* 1 colonne sur mobile, 2 sur ordinateur */
+  margin-top: 40px;
+}
+
+.resultats-carte {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Rectangle vert en attendant l'image de l'orthomosaïque */
+.visuel-vide {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  padding: 16px;
+  border-radius: var(--rayon-bloc);
+  background: var(--couleur-placeholder-carte);
+  color: var(--couleur-vert);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Petite légende sous la carte et sous la vidéo */
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 14px;
+  color: var(--couleur-texte-secondaire);
+}
+
+.resultats-media {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Lecteur de la capsule : brun foncé tant que la vidéo n'est pas lancée */
+.capsule-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--rayon-bloc);
+  background: var(--couleur-video);
+  object-fit: cover;
+}
+
+.carte-ressource {
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+  padding: 28px;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-bloc);
+  background: var(--couleur-surface);
+}
+
+.carte-ressource-titre {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.carte-ressource-texte {
+  margin-top: 12px;
+  color: var(--couleur-texte-secondaire);
+}
+
+.carte-ressource .lien-fleche {
+  padding-top: 16px;
+}
+
 
 /* ===== FORMULAIRES ===== */
+/* Pour la page Contact : vérifiez que les noms correspondent à votre HTML. */
+.formulaire {
+  display: grid;
+  gap: 20px;
+}
+
+.formulaire label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.formulaire input,
+.formulaire select,
+.formulaire textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-champ);
+  background: var(--couleur-surface);
+  font: inherit;        /* même police que la page */
+  color: inherit;
+}
+
+.formulaire textarea {
+  min-height: 140px;
+  resize: vertical;     /* agrandissable seulement en hauteur */
+}
+
+.formulaire input:focus,
+.formulaire select:focus,
+.formulaire textarea:focus {
+  border-color: var(--couleur-principale);
+  outline: 2px solid var(--couleur-principale);
+  outline-offset: 1px;
+}
+
+/* Champ en erreur : aria-invalid="true" dans le HTML */
+.formulaire [aria-invalid="true"] {
+  border: 2px solid var(--couleur-erreur);
+}
+
+.message-erreur {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--couleur-erreur);
+}
 
 
 /* ===== PIED DE PAGE ===== */
@@ -813,7 +1047,6 @@ button:focus-visible {
 
   h2 {
     font-size: 40px;
-    line-height: 1.2;
   }
 
   .hero {
@@ -869,12 +1102,32 @@ button:focus-visible {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .carte-etape-image {
-    height: 240px;
+  .carte-etape {
+    min-height: 480px;
+  }
+
+  .outil-carre {
+    width: 72px;
+    height: 62px;
+    border-radius: 16px;
+  }
+
+  .outil-surtitre {
+    font-size: 22px;
   }
 
   .carte-etape-titre {
     font-size: 24px;
+  }
+
+  /* Cartographie : carte à gauche (plus large), vidéo et ressource à droite */
+  .resultats-grille {
+    grid-template-columns: 1.45fr 1fr;
+    margin-top: 56px;
+  }
+
+  .visuel-vide {
+    min-height: 460px;
   }
 
   /* Pied de page : deux colonnes */
@@ -937,7 +1190,7 @@ button:focus-visible {
     margin: 0 auto;
   }
 
-  /* Accueil : liens blancs sur la vidéo */
+  /* Pages avec hero : liens blancs sur l'image ou la vidéo */
   .en-tete-hero .menu-liste a {
     color: var(--couleur-blanc);
   }
@@ -955,7 +1208,8 @@ button:focus-visible {
 
   .bouton,
   .menu,
-  .menu-liste a {
+  .menu-liste a,
+  .points button {
     transition: none;
   }
 

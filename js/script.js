@@ -28,7 +28,8 @@
 
 
 
-// ===== MENU =====
+// ===== MENU =====//
+
 
 const boutonMenu = document.querySelector('.bouton-menu');
 const enTete = document.querySelector('.en-tete');
@@ -63,7 +64,7 @@ if (boutonMenu && enTete) {
 }
 
 
-// ===== CARROUSEL « QUATRE ÉTAPES » (index.html) =====
+// ===== CARROUSEL « QUATRE ÉTAPES » (pages/cartographie.html) =====
 
 (function () {
   const eventail = document.querySelector('.eventail');
@@ -73,11 +74,11 @@ if (boutonMenu && enTete) {
   const N = cartes.length;
 
   // Réglages
-  const BOUCLE = true;          // après la dernière carte, on revient à la première
-  const AUTO_MS = 3200;         // défilement automatique toutes les 3,2 s
-  const SEUIL_PX = 95;          // distance de glisser pour changer de carte
-  const SEUIL_VITESSE = 650;    // ou vitesse de lancer, en px par seconde
-  const ELASTIQUE = 0.18;       // la carte ne suit le doigt qu'à 18 %
+  const BOUCLE = true;          
+  const AUTO_MS = 3200;        
+  const SEUIL_PX = 95;          
+  const SEUIL_VITESSE = 650;    
+  const ELASTIQUE = 0.18;     
 
   const reduit = window.matchMedia('(prefers-reduced-motion: reduce)');
   let actif = 0;
@@ -128,6 +129,8 @@ if (boutonMenu && enTete) {
   function suivante() { aller(actif + 1); }
   function precedente() { aller(actif - 1); }
 
+
+
   // Clic sur une carte de côté : elle passe au centre
   let vientDeGlisser = false;
   cartes.forEach(function (carte, i) {
@@ -137,11 +140,13 @@ if (boutonMenu && enTete) {
     });
   });
 
+
   // Flèches du clavier, seulement quand le carrousel a le focus
   eventail.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight') { e.preventDefault(); suivante(); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); precedente(); }
   });
+
 
   // Glisser la carte active (souris et doigt)
   let depart = null;
@@ -177,6 +182,7 @@ if (boutonMenu && enTete) {
   }
   eventail.addEventListener('pointerup', finGlisser);
   eventail.addEventListener('pointercancel', finGlisser);
+
 
   // Défilement automatique
   eventail.addEventListener('pointerenter', function () { enPause = true; });
