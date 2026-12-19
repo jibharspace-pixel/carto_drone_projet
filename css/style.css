@@ -21,6 +21,9 @@
    - .menu-ouvert (sur .en-tete) : menu latéral ouvert ;
    - .en-glisse et .saut (sur .carte) : mouvements du carrousel. */
 
+
+  
+
 /* Polices : Inter, Plus Jakarta Sans et Sora */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@800&family=Sora:wght@600;700&display=swap");
 
@@ -42,11 +45,11 @@
   --couleur-trait-pied: #453C36;
   --couleur-encre: #050F29;
   --couleur-fond-carrousel: #F4F1EA;
-  --couleur-badge-fond: #FBEFD9;        /* badge « Données d'exemple » */
+  --couleur-badge-fond: #FBEFD9;       
   --couleur-badge-texte: #6F470A;
   --couleur-badge-point: #C9861A;
-  --couleur-placeholder-carte: #DCE5D0; /* en attendant l'orthomosaïque */
-  --couleur-video: #3B2E25;             /* fond du lecteur vidéo */
+  --couleur-placeholder-carte: #DCE5D0; 
+  --couleur-video: #3B2E25;            
   --couleur-erreur: #B3261E;
 
   /* Polices */
