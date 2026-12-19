@@ -478,6 +478,7 @@ button:focus-visible {
 
 .carrousel-titre {
   margin-bottom: 8px;
+  color: var(--couleur-principale);
   font-family: var(--police-carrousel);
   font-weight: 800;
   font-size: clamp(32px, 5vw, 48px);
