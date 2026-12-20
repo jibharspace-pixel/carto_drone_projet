@@ -197,6 +197,102 @@ if (boutonMenu && enTete) {
 })();
 
 
+// ===== ANALYSES DU SOL : comparer avec une culture (pages/analyses.html) =====
+// Les données viennent de js/donnees.js (analyseSol et besoinsCultures),
+// chargé avant ce fichier dans le <head> de pages/analyses.html.
+// Quand on choisit une culture, les colonnes « Repères » et « Interprétation »
+// du tableau des résultats sont réécrites pour cette culture.
+
+(function () {
+  const choixCulture = document.querySelector('#choix-culture');
+  const lignes = document.querySelectorAll('.tableau-resultats tr[data-critere]');
+  if (!choixCulture || lignes.length === 0) return; // pas sur la page Analyses
+  if (typeof besoinsCultures === 'undefined') return; // donnees.js absent
+
+  // Unités des éléments nutritifs (₂ et ₅ : chiffres en indice, en simple texte)
+  const unites = {
+    azote: 'kg N/ha',
+    phosphore: 'kg P₂O₅/ha',
+    potassium: 'kg K₂O/ha'
+  };
+
+  // Nombre à la française (6.2 → « 6,2 ») ; texte avec une majuscule
+  function formaterValeur(valeur) {
+    if (typeof valeur === 'number') {
+      return valeur.toLocaleString('fr-FR');
+    }
+    return valeur.charAt(0).toUpperCase() + valeur.slice(1);
+  }
+
+  // Renvoie les deux textes [Repères, Interprétation] d'un critère pour une culture
+  function comparer(critere, culture) {
+    if (critere === 'ph') {
+      const ok = analyseSol.ph >= culture.phMin && analyseSol.ph <= culture.phMax;
+      return [
+        'Toléré : ' + formaterValeur(culture.phMin) + ' à ' + formaterValeur(culture.phMax),
+        ok ? 'Dans la plage tolérée par la culture.' : 'Hors de la plage tolérée par la culture.'
+      ];
+    }
+    if (critere === 'matiereOrganique') {
+      const ok = analyseSol.matiereOrganique >= culture.matiereOrganiqueMin;
+      return [
+        'Minimum : ' + formaterValeur(culture.matiereOrganiqueMin) + ' %',
+        ok ? 'Suffisante pour la culture.' : 'Trop faible pour la culture.'
+      ];
+    }
+    if (critere === 'texture') {
+      const ok = culture.textures.includes(analyseSol.texture);
+      return [
+        'Favorables : ' + culture.textures.join(', '),
+        ok ? 'Texture favorable à la culture.' : 'Texture peu favorable à la culture.'
+      ];
+    }
+    // Azote, phosphore, potassium : ce qui manque = besoin − ce que le sol contient
+    const manque = Math.round(culture[critere] - analyseSol[critere]);
+    return [
+      'Besoin : ' + formaterValeur(culture[critere]) + ' ' + unites[critere],
+      manque <= 0 ? 'Suffisant pour la culture.' : 'À apporter : ' + formaterValeur(manque) + ' ' + unites[critere] + '.'
+    ];
+  }
+
+  // 1. Les cases marquées data-champ="…" prennent leur valeur dans analyseSol
+  document.querySelectorAll('[data-champ]').forEach(function (cellule) {
+    const valeur = analyseSol[cellule.dataset.champ];
+    if (valeur !== null && valeur !== undefined) {
+      cellule.textContent = formaterValeur(valeur);
+    }
+  });
+
+  // 2. Une option par culture dans la liste déroulante
+  besoinsCultures.forEach(function (culture) {
+    const option = document.createElement('option');
+    option.value = culture.id;
+    option.textContent = culture.nom;
+    choixCulture.appendChild(option);
+  });
+
+  // Réécrit Repères et Interprétation pour la culture choisie dans la liste
+  function afficherCulture() {
+    const culture = besoinsCultures.find(function (c) {
+      return c.id === choixCulture.value;
+    });
+    if (!culture) return;
+    lignes.forEach(function (ligne) {
+      const cases = ligne.querySelectorAll('td'); // [valeur, unité, repères, interprétation]
+      const textes = comparer(ligne.dataset.critere, culture);
+      cases[2].textContent = textes[0];
+      cases[3].textContent = textes[1];
+    });
+  }
+
+  // 3. À chaque changement de culture, le tableau se met à jour
+  choixCulture.addEventListener('change', afficherCulture);
+
+  // 4. Au chargement, la liste montre la première culture (le maïs) : on l'affiche
+  afficherCulture();
+})();
+
+
 // ===== OUTIL DE RECOMMANDATION (pages/recommandation.html) =====
 
 
