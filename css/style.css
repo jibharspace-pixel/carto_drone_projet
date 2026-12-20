@@ -907,6 +907,68 @@ button:focus-visible {
   padding-top: 16px;
 }
 
+/* --- Pages sans hero (Fosse…) : texte à gauche, photo à droite --- */
+.presentation {
+  background: var(--couleur-fond);
+}
+
+.presentation-grille {
+  display: grid;
+  gap: 32px;            /* 1 colonne sur mobile, 2 sur ordinateur */
+  align-items: center;
+}
+
+.presentation h1 {
+  font-size: 36px;
+  letter-spacing: -0.02em;
+}
+
+.presentation-texte {
+  max-width: 600px;
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--couleur-texte-secondaire);
+}
+
+.presentation-image {
+  width: 100%;
+  height: auto;         /* sinon l'attribut height="941" du HTML l'emporte */
+  aspect-ratio: 3 / 2;
+  border-radius: var(--rayon-bloc);
+  object-fit: cover;    /* l'image remplit le cadre sans se déformer */
+}
+
+/* --- Fosse : les quatre étapes --- */
+.section-fosse {
+  background: var(--couleur-surface);
+}
+
+.etapes-fosse {
+  display: grid;
+  gap: 20px;            /* 1 colonne sur mobile, 2 sur tablette, 4 sur ordinateur */
+  margin-top: 40px;
+  list-style: none;     /* pas de numéros : l'ordre suffit */
+}
+
+.carte-fosse {
+  padding: 28px;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-bloc);
+  background: var(--couleur-fond);
+}
+
+.carte-fosse-titre {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.carte-fosse-texte {
+  margin-top: 16px;
+  line-height: 1.65;
+  color: var(--couleur-texte-secondaire);
+}
+
 
 /* ===== FORMULAIRES ===== */
 /* Pour la page Contact : vérifiez que les noms correspondent à votre HTML. */
@@ -1040,6 +1102,10 @@ button:focus-visible {
   .etapes {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .etapes-fosse {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* Ordinateur : à partir de 1024px */
@@ -1132,6 +1198,31 @@ button:focus-visible {
 
   .visuel-vide {
     min-height: 460px;
+  }
+
+  /* Fosse : texte et photo côte à côte, quatre cartes sur une ligne */
+  .presentation-grille {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 64px;
+  }
+
+  .presentation h1 {
+    font-size: 64px;
+    line-height: 72px;
+  }
+
+  .presentation-texte {
+    font-size: 19px;
+  }
+
+  .etapes-fosse {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 56px;
+  }
+
+  .carte-fosse {
+    min-height: 220px;
+    padding: 32px;
   }
 
   /* Pied de page : deux colonnes */

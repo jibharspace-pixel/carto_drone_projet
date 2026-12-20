@@ -10,23 +10,30 @@
   <script src="../js/script.js" defer></script>
 </head>
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
-      <ul>
+  <header class="en-tete">
+    <a class="logo" href="../index.html">
+      <img class="logo-image" src="../images/logo-cartodrone.png" alt="CartoDrone, retour à l'accueil" width="280" height="122">
+    </a>
+
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+      <svg class="icone-ouvrir" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      <svg class="icone-fermer" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+
+    <nav class="menu" id="menu-principal" aria-label="Menu principal">
+      <ul class="menu-liste">
         <li><a href="../index.html">Accueil</a></li>
         <li><a href="cartographie.html">Cartographie</a></li>
         <li><a href="fosse.html" aria-current="page">Fosse pédologique</a></li>
         <li><a href="analyses.html">Analyses du sol</a></li>
         <li><a href="recommandation.html">Recommandation</a></li>
         <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="contact.html">Contact</a></li>
       </ul>
+      <a class="bouton bouton-principal" href="contact.html">Contact</a>
     </nav>
   </header>
 
   <main>
-    <h1>La fosse pédologique</h1>
 
     <!-- TODO :
       Expliquez comment réaliser une fosse pédologique et décrivez les horizons
@@ -34,10 +41,82 @@
       votre capsule vidéo et au moins un lien vers une ressource web fiable.
       Le détail complet va dans docs/rapport-fosse.md.
     -->
+
+    <!-- Section : Présentation (texte à gauche, photo à droite) -->
+    <section class="section presentation" aria-labelledby="titre-page">
+      <div class="conteneur presentation-grille">
+        <div>
+          <h1 id="titre-page">La fosse pédologique</h1>
+          <p class="presentation-texte">Creuser une fosse, c'est ouvrir une fenêtre sur le sol&nbsp;: on y lit les couches successives, les horizons, avant de prélever les échantillons.</p>
+        </div>
+        <img class="presentation-image" src="../images/pedologie.png" alt="Un technicien accroupi au bord d'une fosse examine une motte de terre" width="1672" height="941">
+      </div>
+    </section>
+
+    <!-- Section : Les étapes de la fosse -->
+    <section class="section section-fosse" aria-labelledby="titre-fosse">
+      <div class="conteneur">
+        <h2 id="titre-fosse">Réaliser la fosse, pas à&nbsp;pas</h2>
+
+        <!-- ol : les étapes se suivent dans l'ordre -->
+        <ol class="etapes-fosse">
+          <li class="carte-fosse">
+            <h3 class="carte-fosse-titre">Choisir l'emplacement</h3>
+            <p class="carte-fosse-texte">Un point représentatif de la parcelle, repéré sur la carte du drone.</p>
+          </li>
+          <li class="carte-fosse">
+            <h3 class="carte-fosse-titre">Creuser</h3>
+            <!-- TODO : remplacer les crochets par les vraies dimensions de la fosse -->
+            <p class="carte-fosse-texte">Une fosse de [longueur × largeur × profondeur]&nbsp;; on note le volume de terre extrait.</p>
+          </li>
+          <li class="carte-fosse">
+            <h3 class="carte-fosse-titre">Décrire les horizons</h3>
+            <p class="carte-fosse-texte">Profondeur, couleur, texture, structure et racines de chaque couche.</p>
+          </li>
+          <li class="carte-fosse">
+            <h3 class="carte-fosse-titre">Prélever</h3>
+            <p class="carte-fosse-texte">Un échantillon par horizon, étiqueté puis envoyé au laboratoire.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <footer class="pied-de-page">
+    <div class="pied-grille">
+      <div class="pied-marque">
+        <a class="logo" href="../index.html">
+          <img class="logo-image" src="../images/logo-cartodrone.png" alt="CartoDrone, retour à l'accueil" width="512" height="192">
+        </a>
+        <p class="pied-texte">Site pédagogique du cours de pédologie : cartographie par drone, fosse pédologique, analyses du sol et outil de recommandation de cultures.</p>
+      </div>
+
+
+      <div class="pied-colonnes">
+        <nav aria-label="Explorer">
+          <p class="pied-titre">Explorer</p>
+          <ul class="pied-liste">
+            <li><a href="cartographie.html">Cartographie</a></li>
+            <li><a href="fosse.html">Fosse pédologique</a></li>
+            <li><a href="analyses.html">Analyses du sol</a></li>
+            <li><a href="recommandation.html">Outil de recommandation</a></li>
+          </ul>
+        </nav>
+
+
+        <nav aria-label="Le projet">
+          <p class="pied-titre">Le projet</p>
+          <ul class="pied-liste">
+            <li><a href="a-propos.html">À propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+
+            <!-- Lien à changer quand les rapports techniques seront en ligne -->
+            <li><a href="a-propos.html">Rapports techniques</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <p class="pied-credit">CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
   </footer>
 </body>
 </html>
