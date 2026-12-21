@@ -118,11 +118,12 @@
           </figure>
 
           <div class="resultats-media">
-            <!-- TODO : mettre la capsule dans videos/capsule-cartographie.mp4 -->
-            <video class="capsule-video" controls preload="none">
-              <source src="../videos/capsule-cartographie.mp4" type="video/mp4">
+            <!-- Capsule vidéo de la cartographie (21 secondes) -->
+            <!-- preload="metadata" : le navigateur charge juste la 1re image et la durée, pas toute la vidéo -->
+            <video class="capsule-video" controls preload="metadata">
+              <source src="../videos/cartographie-video.mp4" type="video/mp4">
               Votre navigateur ne lit pas cette vidéo.
-              <a href="../videos/capsule-cartographie.mp4">Télécharger la capsule</a>.
+              <a href="../videos/cartographie-video.mp4">Télécharger la capsule</a>.
             </video>
            
             <article class="carte-ressource">

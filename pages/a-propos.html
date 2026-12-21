@@ -10,33 +10,166 @@
   <script src="../js/script.js" defer></script>
 </head>
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
-      <ul>
+  <header class="en-tete">
+    <a class="logo" href="../index.html">
+      <img class="logo-image" src="../images/logo-cartodrone.png" alt="CartoDrone, retour à l'accueil" width="280" height="122">
+    </a>
+
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+      <svg class="icone-ouvrir" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      <svg class="icone-fermer" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+
+    <nav class="menu" id="menu-principal" aria-label="Menu principal">
+      <ul class="menu-liste">
         <li><a href="../index.html">Accueil</a></li>
         <li><a href="cartographie.html">Cartographie</a></li>
         <li><a href="fosse.html">Fosse pédologique</a></li>
         <li><a href="analyses.html">Analyses du sol</a></li>
         <li><a href="recommandation.html">Recommandation</a></li>
         <li><a href="a-propos.html" aria-current="page">À propos</a></li>
-        <li><a href="contact.html">Contact</a></li>
       </ul>
+      <a class="bouton bouton-principal" href="contact.html">Contact</a>
     </nav>
   </header>
 
   <main>
-    <h1>À propos</h1>
 
     <!-- TODO :
       Présentez-vous, le contexte du projet (formation, cours de pédologie),
       les partenaires du terrain, les sources de vos données et les crédits
       des images et des vidéos.
     -->
+
+    <!-- Section : Présentation (texte à gauche, photo à droite) -->
+    <section class="section presentation" aria-labelledby="titre-page">
+      <div class="conteneur presentation-grille">
+        <div>
+          <h1 id="titre-page">Un projet pédagogique, une vraie parcelle</h1>
+          <p class="presentation-texte">CartoDrone est né du cours de pédologie (Brief 3)&nbsp;: rassembler en un seul site le travail mené sur une parcelle, du survol par drone aux analyses du laboratoire.</p>
+        </div>
+        <img class="presentation-image" src="../images/cartodrone.png" alt="Un drone survole des parcelles cultivées au lever du soleil" width="1672" height="941">
+      </div>
+    </section>
+
+    <!-- Section : Ce que le site permet de faire -->
+    <section class="section section-objectifs" aria-labelledby="titre-objectifs">
+      <div class="conteneur">
+        <h2 id="titre-objectifs">Ce que le site permet de faire</h2>
+        <ul class="grille-trois">
+          <li class="carte-info">
+            <h3 class="carte-info-titre">Comprendre</h3>
+            <p class="carte-info-texte">Suivre la démarche complète, du survol par drone aux résultats du laboratoire, sur une parcelle réelle.</p>
+          </li>
+          <li class="carte-info">
+            <h3 class="carte-info-titre">Refaire</h3>
+            <p class="carte-info-texte">Chaque étape est expliquée, filmée et documentée pour pouvoir être reproduite sur une autre parcelle.</p>
+          </li>
+          <li class="carte-info">
+            <h3 class="carte-info-titre">Décider</h3>
+            <p class="carte-info-texte">L'outil compare les besoins d'une culture aux analyses et calcule les apports à prévoir.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section : Les trois publics (titre à gauche, liste à droite) -->
+    <section class="section section-cibles" aria-labelledby="titre-cibles">
+      <div class="conteneur cibles-grille">
+        <div>
+          <h2 id="titre-cibles">Trois publics, un même terrain</h2>
+          <p class="intro">Le site sert de support au cours, de guide pratique et de point de départ pour une décision de culture.</p>
+        </div>
+        <ul class="liste-cibles">
+          <li>
+            <h3 class="cible-titre">Pour les futurs élèves</h3>
+            <p class="cible-texte">Revoir chaque étape du cours de pédologie avec des photos, des vidéos et des données de terrain.</p>
+          </li>
+          <li>
+            <h3 class="cible-titre">Pour les agriculteurs</h3>
+            <p class="cible-texte">Savoir si une culture peut réussir et quels apports prévoir, par hectare et pour toute la parcelle.</p>
+          </li>
+          <li>
+            <h3 class="cible-titre">Pour les formateurs</h3>
+            <p class="cible-texte">Un support de cours avec des données réelles, à compléter avec vos propres mesures.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section : Rapports, sources et crédits (mêmes cartes que la ressource de Cartographie) -->
+    <section class="section section-credits" aria-labelledby="titre-credits">
+      <div class="conteneur">
+        <h2 id="titre-credits">Rapports, sources et crédits</h2>
+        <ul class="grille-trois">
+          <li class="carte-ressource">
+            <h3 class="carte-ressource-titre">Rapports techniques</h3>
+            <p class="carte-ressource-texte">Les comptes rendus complets de la cartographie, de la fosse et des analyses.</p>
+            <a class="lien-fleche" href="https://github.com/jibharspace-pixel/carto_drone_projet/tree/main/docs" target="_blank" rel="noopener">Lire les rapports <span aria-hidden="true">→</span><span class="texte-masque"> (s'ouvre dans un nouvel onglet)</span></a>
+          </li>
+          <li class="carte-ressource">
+            <h3 class="carte-ressource-titre">Sources des données</h3>
+            <!-- TODO : citer les références des besoins des cultures (les mêmes que dans js/donnees.js) -->
+            <p class="carte-ressource-texte">Les références des besoins des cultures utilisés par l'outil&nbsp;: [à compléter].</p>
+            <a class="lien-fleche" href="https://github.com/jibharspace-pixel/carto_drone_projet/blob/main/js/donnees.js" target="_blank" rel="noopener">Voir les sources <span aria-hidden="true">→</span><span class="texte-masque"> (s'ouvre dans un nouvel onglet)</span></a>
+          </li>
+          <li class="carte-ressource">
+            <h3 class="carte-ressource-titre">Crédits photos et vidéos</h3>
+            <!-- TODO : noms des auteurs des photos et des capsules vidéo, puis le lien vers leurs pages -->
+            <p class="carte-ressource-texte">[Noms des auteurs des photos et des capsules vidéo].</p>
+            <a class="lien-fleche" href="#">Voir les crédits <span aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section : Bandeau vers la page Contact -->
+    <section class="section bandeau-contact" aria-labelledby="titre-bandeau">
+      <div class="conteneur bandeau-contact-grille">
+        <div>
+          <h2 id="titre-bandeau">Une question sur le projet&nbsp;?</h2>
+          <p class="bandeau-contact-texte">Élève, enseignant ou agriculteur&nbsp;: écrivez-nous à propos d'une étape, des analyses ou d'une culture.</p>
+        </div>
+        <a class="bouton bouton-clair" href="contact.html">Nous écrire <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <footer class="pied-de-page">
+    <div class="pied-grille">
+      <div class="pied-marque">
+        <a class="logo" href="../index.html">
+          <img class="logo-image" src="../images/logo-cartodrone.png" alt="CartoDrone, retour à l'accueil" width="512" height="192">
+        </a>
+        <p class="pied-texte">Site pédagogique du cours de pédologie : cartographie par drone, fosse pédologique, analyses du sol et outil de recommandation de cultures.</p>
+      </div>
+
+
+      <div class="pied-colonnes">
+        <nav aria-label="Explorer">
+          <p class="pied-titre">Explorer</p>
+          <ul class="pied-liste">
+            <li><a href="cartographie.html">Cartographie</a></li>
+            <li><a href="fosse.html">Fosse pédologique</a></li>
+            <li><a href="analyses.html">Analyses du sol</a></li>
+            <li><a href="recommandation.html">Outil de recommandation</a></li>
+          </ul>
+        </nav>
+
+
+        <nav aria-label="Le projet">
+          <p class="pied-titre">Le projet</p>
+          <ul class="pied-liste">
+            <li><a href="a-propos.html">À propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+
+            <!-- Lien à changer quand les rapports techniques seront en ligne -->
+            <li><a href="a-propos.html">Rapports techniques</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <p class="pied-credit">CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
   </footer>
 </body>
 </html>

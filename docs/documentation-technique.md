@@ -53,7 +53,7 @@
 
 ## Difficultés rencontrées et solutions
 
-*Au moins 3 : le symptôme, la cause, la correction.*
+*Au moins 3 : le symptôme, la cause, la correction.
 
 ## Sources et crédits
 

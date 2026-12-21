@@ -906,6 +906,86 @@ button:focus-visible {
   padding-top: 16px;
 }
 
+/* --- À propos : grille de trois cartes (objectifs, puis rapports) --- */
+.section-objectifs,
+.section-credits {
+  background: var(--couleur-surface);
+}
+
+.grille-trois {
+  display: grid;
+  gap: 20px;            /* 1 colonne sur mobile, 3 sur ordinateur */
+  margin-top: 40px;
+}
+
+/* Dans la grille, les cartes ressources n'ont pas besoin d'espace au-dessus */
+.grille-trois .carte-ressource {
+  margin-top: 0;
+}
+
+.carte-info {
+  padding: 28px;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-bloc);
+  background: var(--couleur-fond);
+}
+
+.carte-info-titre {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.carte-info-texte {
+  margin-top: 14px;
+  line-height: 1.65;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* --- À propos : les trois publics --- */
+.section-cibles {
+  background: var(--couleur-fond);
+}
+
+.cibles-grille {
+  display: grid;
+  gap: 40px;            /* 1 colonne sur mobile, 2 sur ordinateur */
+}
+
+.liste-cibles {
+  display: grid;
+  gap: 32px;
+}
+
+.cible-titre {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.cible-texte {
+  margin-top: 6px;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* --- À propos : bandeau vert vers la page Contact --- */
+.bandeau-contact {
+  background: var(--couleur-vert);
+  color: var(--couleur-blanc);
+}
+
+.bandeau-contact-grille {
+  display: flex;
+  flex-direction: column;  /* bouton sous le texte sur mobile, à droite sur ordinateur */
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.bandeau-contact-texte {
+  max-width: 640px;
+  margin-top: 14px;
+  font-size: 17px;
+  color: var(--couleur-texte-clair);
+}
+
 /* --- Pages sans hero (Fosse…) : texte à gauche, photo à droite --- */
 .presentation {
   background: var(--couleur-fond);
@@ -1375,6 +1455,28 @@ button:focus-visible {
   .carte-fosse {
     min-height: 220px;
     padding: 32px;
+  }
+
+  /* À propos : trois cartes par ligne, publics en deux colonnes, bandeau sur une ligne */
+  .grille-trois {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 56px;
+  }
+
+  .carte-info {
+    min-height: 180px;
+    padding: 32px;
+  }
+
+  .cibles-grille {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+
+  .bandeau-contact-grille {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 
   /* Contact : titre à gauche, formulaire à droite */
