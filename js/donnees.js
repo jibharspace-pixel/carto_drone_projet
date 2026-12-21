@@ -68,7 +68,7 @@ const besoinsCultures = [
     matiereOrganiqueMin: 3,          // le cacaoyer aime les sols riches en humus
     textures: ["limoneuse", "limono-argileuse", "argileuse"],
     aVerifier: true,
-    source: "Valeurs indicatives à vérifier (piste : CNRA, Koko et al., Agronomie Africaine 2011, fertilisation du cacaoyer en Côte d'Ivoire)"
+    source: "CNRA, Koko et al., Agronomie Africaine 2011, fertilisation du cacaoyer en Côte d'Ivoire"
   },
   {
     id: "tomate",
@@ -83,7 +83,7 @@ const besoinsCultures = [
     matiereOrganiqueMin: 2,
     textures: ["sablo-limoneuse", "limoneuse", "limono-argileuse"],
     aVerifier: true,
-    source: "Valeurs indicatives à vérifier (piste : 100 N + 50 P2O5 + 140 K2O, Gianquinto et Borin 1990, repris dans des études sur la tomate en Afrique de l'Ouest)"
+    source: "Gianquinto et Borin 1990, repris dans des études sur la tomate en Afrique de l'Ouest"
   },
   {
     id: "aubergine",
@@ -98,7 +98,7 @@ const besoinsCultures = [
     matiereOrganiqueMin: 2,
     textures: ["sablo-limoneuse", "limoneuse", "limono-argileuse"],
     aVerifier: true,
-    source: "Valeurs indicatives à vérifier (piste : fiche technique aubergine, Aglinglo et al. 2018, et CNRA)"
+    source: "piste : fiche technique aubergine, Aglinglo et al. 2018, et CNRA"
   }
 
   // TODO : ajoutez vos cultures ici, avec exactement les mêmes champs et les mêmes unités.

@@ -49,7 +49,7 @@
       <div class="conteneur presentation-grille">
         <div>
           <h1 id="titre-page">Les analyses physico-chimiques du sol</h1>
-          <p class="presentation-texte">Ce que les échantillons de la fosse ont révélé au laboratoire&nbsp;: acidité, éléments nutritifs, matière organique et texture.</p>
+          <p class="presentation-texte">Ce que les échantillons de la fosse ont révélé au laboratoire&nbsp;: acidité, éléments nutritifs, matière organique et texture</p>
         </div>
         <img class="presentation-image" src="../images/analysesol.png" alt="Un technicien examine un échantillon de terre dans un champ, avec une tablette et des flacons de prélèvement" width="1672" height="941">
       </div>
@@ -60,16 +60,17 @@
       <div class="conteneur">
         <h2 id="titre-resultats-sol">Les résultats de la parcelle</h2>
 
-        <!-- En choisissant une culture, js/script.js réécrit les colonnes Repères et Interprétation -->
+        <!-- En choisissant une culture script.js va réécrire les colonnes Repères et Interprétation -->
         <div class="formulaire choix-culture">
           <div>
             <label for="choix-culture">Comparer avec une culture</label>
-            <!-- Les options (Maïs, Cacao…) sont ajoutées par js/script.js -->
+           
+        
             <select id="choix-culture"></select>
           </div>
         </div>
 
-        <!-- Sur petit écran, le tableau défile de gauche à droite -->
+    
         <div class="tableau-defilant" tabindex="0" role="region" aria-labelledby="titre-resultats-sol">
           <table class="tableau tableau-resultats">
             <thead>
@@ -80,6 +81,8 @@
                 <th scope="col">Repères</th>
                 <th scope="col">Interprétation</th>
               </tr>
+
+
             </thead>
             <tbody>
               <tr data-critere="ph">
@@ -87,28 +90,28 @@
                 <td data-champ="ph">6,2</td>
                 <td>sans unité</td>
                 <td>Acide · Neutre · Basique</td>
-                <td>Légèrement acide&nbsp;: à comparer à la plage tolérée par chaque culture.</td>
+                <td>Légèrement acide&nbsp;</td>
               </tr>
               <tr data-critere="azote">
                 <th scope="row">Azote</th>
                 <td data-champ="azote">45</td>
                 <td>kg N/ha</td>
                 <td>Faible · Moyen · Élevé</td>
-                <td>Interprétation&nbsp;: [à compléter avec votre formateur].</td>
+                <td>Interprétation&nbsp;</td>
               </tr>
               <tr data-critere="phosphore">
                 <th scope="row">Phosphore assimilable</th>
                 <td data-champ="phosphore">18</td>
                 <td>kg P<sub>2</sub>O<sub>5</sub>/ha</td>
                 <td>Faible · Moyen · Élevé</td>
-                <td>Interprétation&nbsp;: [à compléter avec votre formateur].</td>
+                <td>Interprétation&nbsp;</td>
               </tr>
               <tr data-critere="potassium">
                 <th scope="row">Potassium échangeable</th>
                 <td data-champ="potassium">95</td>
                 <td>kg K<sub>2</sub>O/ha</td>
                 <td>Faible · Moyen · Élevé</td>
-                <td>Interprétation&nbsp;: [à compléter avec votre formateur].</td>
+                <td>Interprétation&nbsp;</td>
               </tr>
               <tr data-critere="matiereOrganique">
                 <th scope="row">Matière organique</th>
@@ -122,9 +125,10 @@
                 <td data-champ="texture">Sablo-limoneuse</td>
                 <td>granulométrie</td>
                 <td>Sableuse · Sablo-limoneuse · Limoneuse · Limono-argileuse · Argileuse</td>
-                <td>La texture compte pour les cultures&nbsp;: chacune a ses textures favorables.</td>
+                <td>La texture compte pour les cultures&nbsp;</td>
               </tr>
             </tbody>
+
           </table>
         </div>
       </div>

@@ -22,7 +22,6 @@
    - .en-glisse et .saut (sur .carte) : mouvements du carrousel. */
 
 
-  
 
 /* Polices : Inter, Plus Jakarta Sans et Sora */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@800&family=Sora:wght@600;700&display=swap");
@@ -1081,6 +1080,88 @@ button:focus-visible {
   color: var(--couleur-erreur);
 }
 
+/* Pas d'espace vide tant qu'il n'y a pas d'erreur */
+.message-erreur:empty {
+  display: none;
+}
+
+/* --- Contact : titre à gauche, formulaire à droite --- */
+.section-contact {
+  background: var(--couleur-fond);
+}
+
+.contact-grille {
+  display: grid;
+  gap: 40px;            /* 1 colonne sur mobile, 2 sur ordinateur */
+  align-items: start;
+}
+
+.contact-titre {
+  font-size: 40px;
+  letter-spacing: -0.02em;
+}
+
+.carte-formulaire {
+  padding: 28px 20px;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-bloc);
+  background: var(--couleur-surface);
+  box-shadow: var(--ombre-carte);
+}
+
+.formulaire-aide {
+  margin: 8px 0 28px;
+  font-size: 14px;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Deux champs côte à côte (à partir de la tablette) */
+.formulaire-ligne {
+  display: grid;
+  gap: 20px;
+}
+
+/* Case à cocher : la case à gauche, le texte à droite */
+.case-a-cocher {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.formulaire .case-a-cocher input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  accent-color: var(--couleur-principale);
+}
+
+.formulaire .case-a-cocher label {
+  margin-bottom: 0;
+  font-weight: 400;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Un <button> ne reprend pas la police de la page : on la lui donne */
+.formulaire .bouton {
+  justify-self: start;
+  min-height: 56px;
+  padding: 0 32px;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Message de confirmation après l'envoi */
+.message-envoi {
+  font-weight: 600;
+  color: var(--couleur-vert);
+}
+
+.message-envoi:empty {
+  display: none;
+}
+
 
 /* ===== PIED DE PAGE ===== */
 .pied-de-page {
@@ -1167,6 +1248,15 @@ button:focus-visible {
 
   .etapes-fosse {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Contact : deux champs par ligne */
+  .formulaire-ligne {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .carte-formulaire {
+    padding: 40px;
   }
 }
 
@@ -1285,6 +1375,17 @@ button:focus-visible {
   .carte-fosse {
     min-height: 220px;
     padding: 32px;
+  }
+
+  /* Contact : titre à gauche, formulaire à droite */
+  .contact-grille {
+    grid-template-columns: 1fr 2fr;
+    gap: 64px;
+  }
+
+  .contact-titre {
+    font-size: 64px;
+    line-height: 72px;
   }
 
 
