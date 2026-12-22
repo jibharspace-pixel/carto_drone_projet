@@ -67,7 +67,7 @@ if (boutonMenu && enTete) {
 
 (function () {
   const eventail = document.querySelector('.eventail');
-  if (!eventail) return; // pas de carrousel sur cette page : on s'arrête là
+  if (!eventail) return; 
 
   const cartes = Array.from(eventail.querySelectorAll('.carte'));
   const zonePoints = document.querySelector('.points');

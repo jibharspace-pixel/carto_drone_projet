@@ -842,6 +842,16 @@ button:focus-visible {
   gap: 12px;
 }
 
+/* Image de la carte : remplit toute la hauteur de la colonne, coins arrondis */
+.resultats-image {
+  flex-grow: 1;
+  width: 100%;
+  height: auto;         /* sinon l'attribut height="941" du HTML l'emporte */
+  min-height: 280px;
+  border-radius: var(--rayon-bloc);
+  object-fit: cover;    /* l'image remplit le cadre sans se déformer */
+}
+
 /* Rectangle vert en attendant l'image de l'orthomosaïque */
 .visuel-vide {
   display: flex;
@@ -921,6 +931,30 @@ button:focus-visible {
 /* Dans la grille, les cartes ressources n'ont pas besoin d'espace au-dessus */
 .grille-trois .carte-ressource {
   margin-top: 0;
+}
+
+/* Le lien descend en bas de la carte : tous les liens d'une rangée sont alignés */
+.grille-trois .lien-fleche {
+  margin-top: auto;
+}
+
+/* --- À propos : les sources du CNRA --- */
+.section-sources {
+  background: var(--couleur-fond);
+}
+
+/* Lien « site du CNRA » dans le texte d'introduction, aux couleurs du site */
+.section-sources .intro a {
+  font-weight: 600;
+  color: var(--couleur-principale);
+}
+
+/* Auteurs et année, sous le titre d'une source */
+.source-auteurs {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--couleur-principale);
 }
 
 .carte-info {
