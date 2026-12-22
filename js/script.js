@@ -25,9 +25,6 @@
 // ===== OUTIL DE RECOMMANDATION (pages/recommandation.html) =====
 
 
-// ===== FORMULAIRE DE CONTACT (pages/contact.html) =====
-
-
 // ===== MENU =====//
 
 const boutonMenu = document.querySelector('.bouton-menu');
